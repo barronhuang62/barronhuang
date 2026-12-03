@@ -1,1 +1,53 @@
-<!-- start your front-end with this file-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel ="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header">
+    <div class="top-bar"></div>
+    <img src="UHLogo.png" alt="UH Logo">
+    <div class="left-bar"></div>
+</div>
+
+<div class="navButton">
+    <button type="button" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+        Menu
+    </button>
+
+    <div class="navLinks" id="navLinks" hidden>
+        <button type="button" id="navButton1" onclick="window.location.href='FAQ.html'">FAQ</button>
+        <button type="button" id="navButton2" onclick="window.location.href='roombooking.html'">Room Booking</button>
+        <button type="button" id="navButton3" onclick="window.location.href='references.html'">References</button>
+    </div>
+</div>
+
+<div class="devContact">
+    <p><u>Developer Contact</u></p>
+    <p class="devInfo">- Barron Huang</p>
+    <p class="devInfo">- Email: <u>bhuang22<br>@cougarnet.uh.edu</u></p>
+</div>
+
+<h3 id="welcomeMsg1">Welcome to </h3>
+<h3 id="welcomeMsg2">Student Center </h3>
+<h2 id="welcomeMsg3">University of Houston Sugar Land</h2>
+
+<img src="UHCampus.jpeg" id="uhCampus" alt="UH Campus">
+
+<script>
+    const menuToggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.hidden = !navLinks.hidden;
+        menuToggle.setAttribute("aria-expanded", String(!navLinks.hidden));
+    });
+
+</script>
+
+<h1 class = "title">Homepage</h1>
+
+</body>
+</html>

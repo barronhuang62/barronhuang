@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel ="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+    <div class="top-bar"></div>
+    <img src="UHLogo.png" alt="UH Logo">
+    <div class="left-bar"></div>
+</div>
+
+<div class="navButton">
+    <button type="button" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+        Menu
+    </button>
+
+    <div class="navLinks" id="navLinks" hidden>
+        <button type="button" id="navButton1" onclick="window.location.href='index.html'">Homepage</button>
+        <button type="button" id="navButton2" onclick="window.location.href='faq.html'">FAQ</button>
+        <button type="button" id="navButton3" onclick="window.location.href='references.html'">References</button>
+    </div>
+</div>
+
+<div class="devContact">
+    <p><u>Developer Contact</u></p>
+    <p class="devInfo">- Barron Huang</p>
+    <p class="devInfo">- Email: <u>bhuang22<br>@cougarnet.uh.edu</u></p>
+</div>
+
+
+<script>
+    const menuToggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.hidden = !navLinks.hidden;
+        menuToggle.setAttribute("aria-expanded", String(!navLinks.hidden));
+    });
+
+</script>
+
+<h1 class = "title">Room Booking</h1>
+
+<form class="bookingForm" method="POST" action="/bookings">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="room">Room:</label>
+    <select id="room" name="room" required>
+        <option value="">Select a room</option>
+        <option value="Room 1">Room 1</option>
+        <option value="Room 2">Room 2</option>
+        <option value="Room 3">Room 3</option>
+        <option value="Room 4">Room 4</option>
+        <option value="Room 5">Room 5</option>
+    </select>
+
+    <button type="submit">Book Room</button>
+</form>
+
+</body>
+</html>
