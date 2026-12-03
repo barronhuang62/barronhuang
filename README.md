@@ -5,23 +5,24 @@
 ```text
 project-folder/
 ├── frontend/
+    ├── faq.html
 │   ├── index.html  (Homepage)
-    ├── FAQ.html
-    ├── roombooking.html
     ├── reference.html
-│   └── script.js
+    ├── roombooking.html
+│   └── style.css
+    ├── UHCampus.jpeg
+    ├── UHLogo.png
 ├── backend/
 │   └── app.js
-├── package.json
+    ├── bookings.json
+    ├── package.json
 └── README.md
 ```
 
-## Below is an example of instruction on how to test/run the app (first-time setup). 
-## You need to update it to reflect how to test/use your app.
-
+## Instructions
 In VS code, open a terminal in the project root (the folder containing both `frontend` and `backend`) and run:
 
-```bash
+```
 npm init -y
 npm install express path
 node backend/app.js
@@ -29,3 +30,20 @@ node backend/app.js
 ```
 Open http://localhost:8080  in a browser and test the interactive web app.
 
+## Project Summary
+
+- The frontend folder contains the HTML pages, CSS file, UH logo, and campus image.
+- The frontend/roombooking.html page contains a form where users can enter a name and select a room.
+- The backend/app.js file uses Express to serve the website and process room bookings with POST and GET requests
+- The backend/bookings.json file stores rooms that have already been booked.
+
+## How Booking Works
+
+The booking form sends the selected room to the server. The server checks whether the room is valid and whether it is already in bookings.json. It then shows a confirmed, declined, or error result page.
+
+## Pages
+
+- index.html -  Homepage
+- faq.html: FAQ page
+- references.html: References page
+- roombooking.html: Room booking page
